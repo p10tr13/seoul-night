@@ -8,9 +8,10 @@ A [Claude Code](https://claude.com/claude-code) mod that turns the app into a ni
 
 ## What it does
 
-- **Three animated backdrops** (desktop and mobile app), switchable with `/backdrop`:
+- **Four animated backdrops** (desktop and mobile app), switchable with `/backdrop`:
   - `han`: the Han river at night, Namsan with its tower, apartment blocks and a long bridge with moving car lights (default).
   - `cheonggye`: Cheonggyecheon stream at dusk, office towers and swinging colored lanterns.
+  - `palace`: the roofs of a royal palace under a full moon, with painted eaves, roof figures and swinging wind chimes.
   - `alley`: a neon alley (포차, 부동산, GS25, emart…), a pocha tent with soju and makgeolli on the tables, and small critters, one of them already a few glasses in (딸꾹).
 - **A pixel band above the prompt**, drawn everywhere, including the terminal:
   - a glass of somaek for the 5-hour limit, a bottle of soju for the weekly limit, an 어묵 skewer for the conversation context;
@@ -21,9 +22,9 @@ A [Claude Code](https://claude.com/claude-code) mod that turns the app into a ni
 
 In the terminal the band is three rows of half-block pixel sprites with the animated critter, from about 85 columns; a narrower terminal gets a single line of text. The CI status needs the GitHub CLI (`gh`) installed and logged in.
 
-| `cheonggye` | `alley` |
-|---|---|
-| ![Cheonggyecheon at dusk with lanterns](docs/backdrop-cheonggye.svg) | ![A neon alley with a pocha tent](docs/backdrop-alley.svg) |
+| `cheonggye` | `palace` | `alley` |
+|---|---|---|
+| ![Cheonggyecheon at dusk with lanterns](docs/backdrop-cheonggye.svg) | ![Palace roofs under a full moon](docs/backdrop-palace.svg) | ![A neon alley with a pocha tent](docs/backdrop-alley.svg) |
 
 After hours the band changes its tune:
 
@@ -52,7 +53,7 @@ In the desktop app: `+` next to the prompt → Plugins → Add marketplace `p10t
 | Command | What it does |
 |---|---|
 | `/backdrop` | Shows the current backdrop and the ones to choose from. |
-| `/backdrop <han \| cheonggye \| alley>` | Switches the backdrop. The choice is kept across sessions. |
+| `/backdrop <han \| cheonggye \| palace \| alley>` | Switches the backdrop. The choice is kept across sessions. |
 | `/tlo` | The same in Polish. |
 
 ## Development
@@ -86,9 +87,10 @@ Instead of installing it, you can load the mod straight from a folder by listing
 node tools/gen-scene.mjs hooks docs            # alley: writes hooks/scene.ts and a preview docs/alley.svg
 node tools/gen-scene-han.mjs                   # han: writes scene.ts and scene.svg next to the script
 node tools/gen-scene-cheonggye.mjs             # cheonggye: the same
+node tools/gen-scene-palace.mjs                # palace: the same
 ```
 
-Copy the `scene.ts` written by the Han and Cheonggyecheon generators to `hooks/scene-han.ts` and `hooks/scene-cheonggye.ts`.
+Copy the `scene.ts` written by the Han, Cheonggyecheon and palace generators to `hooks/scene-han.ts`, `hooks/scene-cheonggye.ts` and `hooks/scene-palace.ts`.
 
 ### Previewing the band
 

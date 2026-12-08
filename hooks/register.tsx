@@ -10,6 +10,7 @@ import type { CiState } from './meter'
 import { SCENE as SCENE_ALLEY } from './scene'
 import { SCENE as SCENE_CHEONGGYE } from './scene-cheonggye'
 import { SCENE as SCENE_HAN } from './scene-han'
+import { SCENE as SCENE_PALACE } from './scene-palace'
 import { FRAME_MS, GAP, critterFrame, termBand, termBandLayout, toCells } from './term'
 import type { CritterScene, Line } from './term'
 
@@ -43,6 +44,7 @@ const { theme, problems } = makeColors({
 const SCENES = {
   han: { source: SCENE_HAN, alt: 'Rzeka Han nocą: wzgórze Namsan z wieżą, bloki i długi most ze światłami samochodów', label: 'Han nocą z Namsan', labelEn: 'the Han at night, seen from Namsan' },
   cheonggye: { source: SCENE_CHEONGGYE, alt: 'Strumień Cheonggyecheon o zmierzchu, biurowce i kołyszące się kolorowe lampiony', label: 'Cheonggyecheon z lampionami', labelEn: 'Cheonggyecheon with lanterns' },
+  palace: { source: SCENE_PALACE, alt: 'Dachy królewskiego pałacu nocą: malowane belki, figurki na grzbietach, dzwonki wietrzne i księżyc w pełni', label: 'dachy pałacu w świetle księżyca', labelEn: 'palace roofs under a full moon' },
   alley: { source: SCENE_ALLEY, alt: 'Neonowa uliczka nocą z namiotem pocha, stolikami z soju i małymi stworkami', label: 'neonowa uliczka z pocha', labelEn: 'a neon alley with a pocha tent' },
 } as const
 type SceneName = keyof typeof SCENES
